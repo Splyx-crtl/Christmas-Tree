@@ -1,0 +1,52 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class Weihnachtsbaum {
+
+    // ANSI Escape Codes für Farben
+    public static final String RESET = "\u001B[0m";  // Reset
+    public static final String GRUEN = "\u001B[32m"; // Grün
+    public static final String ROT = "\u001B[31m";   // Rot
+    public static final String GELB = "\u001B[33m";  // Gelb
+    public static final String BLAU = "\u001B[34m";  // Blau
+    public static final String BRAUN = "\u001B[33m";  // Braun für den Stamm
+
+    // Array mit möglichen Farben für die Kugeln
+    private static final String[] KUGEL_FARBEN = {ROT, GELB, BLAU, };
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random random = new Random();
+
+        System.out.print("Höhe des Baumes eingeben: ");
+        int h = sc.nextInt();
+
+        // Baumkrone mit bunten Kugeln und Sternen
+        for (int i = 1; i <= h; i++) {
+            // Leerzeichen für Symmetrie
+            for (int j = 1; j <= h - i; j++) {
+                System.out.print(" ");
+            }
+
+            // Sterne und Weihnachtskugeln
+            for (int j = 1; j <= (2 * i - 1); j++) {
+                // Kugeln in regelmäßigen Positionen
+                if (j % 2 == 0) {  // Kugeln erscheinen bei jeder geraden Position
+                    String kugelFarbe = KUGEL_FARBEN[random.nextInt(KUGEL_FARBEN.length)];
+                    System.out.print(kugelFarbe + "o" + RESET);  // Kugel mit zufälliger Farbe
+                } else {
+                    System.out.print(GRUEN + "*" + RESET);  // Stern in grün
+                }
+            }
+            System.out.println();
+        }
+
+        // Stamm mit 2 Sternchen
+        for (int i = 0; i < 2; i++) {           // Höhe des Stammes (2 Zeilen)
+            for (int j = 1; j <= h - 1; j++) {  // Leerzeichen für Zentrierung
+                System.out.print(" ");
+            }
+            System.out.println(BRAUN + "**" + RESET);  // Stamm in braun
+        }
+    }
+}
